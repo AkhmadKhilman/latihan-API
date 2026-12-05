@@ -148,36 +148,36 @@ File `Latihan API.postman_collection.json` merupakan koleksi latihan dasar pengg
 
 ---
 
-## Hasil Uji Coba (Dokumentasi Screenshot)
+## Hasil Uji Coba
 
-Bagian ini digunakan untuk mendokumentasikan hasil pengujian sistem menggunakan server lokal (**Laragon**).
+Berikut adalah dokumentasi hasil pengujian sistem menggunakan server lokal (Laragon & Flask) serta aplikasi mobile:
 
-### 1. Tahap Setup Lokal Server (Laragon & Flask)
+### 1. Data User Terdaftar
 
-- **Menjalankan Service Apache & MySQL di Laragon:**
-  _(Letakkan screenshot jendela Laragon dalam kondisi Start All aktif di bawah ini)_
-  ![Setup Laragon](images/setup_laragon.png)
+Halaman **Data User** pada Web Admin menampilkan daftar pengguna (mahasiswa & dosen) yang berhasil disinkronkan ke database `kampus_notif` beserta status perangkat aktifnya.
+![Data User](assets/user-info.png)
 
-- **Import Database `kampus_notif` (`schema.sql`):**
-  _(Letakkan screenshot HeidiSQL / phpMyAdmin yang menampilkan struktur tabel `users`, `devices`, `notifications`, dan `notification_recipients` berhasil dibuat)_
-  ![Import Database](images/setup_database.png)
+### 2. Data Device Terdaftar
 
-- **Menjalankan Server Flask (`python app.py`) & Akses Web Admin:**
-  _(Letakkan screenshot terminal saat Flask berjalan serta tampilan halaman awal Web Admin setelah memasukkan `ADMIN_API_KEY`)_
-  ![Menjalankan Flask](images/setup_flask_webadmin.png)
+Halaman **Device Terdaftar** menunjukkan token FCM perangkat Android (_Realme C15_) yang otomatis tercatat saat pengguna login melalui aplikasi Flutter.
+![Data Device](assets/device-info.png)
 
----
+### 3. Pengiriman Notifikasi dari Web Admin
 
-### 2. Hasil Uji Coba Pengiriman Notifikasi & Data Database (`kampus_notif`)
+Proses pengiriman pesan notifikasi (_"Info Mas"_) kepada target user tertentu melalui form Web Admin disertai data payload tambahan (`kategori=pengumuman`).
+![Kirim Notifikasi](assets/message-info.png)
 
-- **Penambahan Data User (Tabel `users`):**
-  _(Letakkan screenshot hasil pengujian penambahan data user baru baik melalui endpoint `/api/me/login` maupun tampilan tabel `users` di Web Admin / HeidiSQL)_
-  ![Data User](images/hasil_data_user.png)
+### 4. Respons JSON API (`POST /api/notifications`)
 
-- **Penambahan & Registrasi Data Device (Tabel `devices`):**
-  _(Letakkan screenshot token FCM perangkat yang berhasil tersimpan pada tabel `devices` di Web Admin / HeidiSQL)_
-  ![Data Device](images/hasil_data_device.png)
+Detail struktur JSON _Request_ yang dikirimkan dan _Response_ sukses (`status: 200`, `sent_count: 1`) dari server Flask setelah meneruskan pesan ke FCM.
+![Respons API](assets/response-info.png)
 
-- **Pengiriman Notifikasi ke Device (Web Admin & Perangkat Target):**
-  _(Letakkan screenshot form pengiriman notifikasi di Web Admin, riwayat pada tabel `notifications` / `notification_recipients`, serta tampilan notifikasi yang masuk ke layar HP/Emulator)_
-  ![Pengiriman Notifikasi](images/hasil_kirim_notifikasi.png)
+### 5. Riwayat Notifikasi
+
+Halaman **Riwayat Notifikasi** yang mencatat log seluruh pengiriman pesan, detail penerima, payload data, hingga status respons dari FCM.
+![Riwayat Notifikasi](assets/history-info.png)
+
+### 6. Notifikasi Masuk di Perangkat Target
+
+Tampilan _push notification_ yang berhasil diterima dan muncul secara langsung pada bilah notifikasi HP pengguna.
+![Notifikasi Masuk](assets/notificarion-entry.jpeg)
